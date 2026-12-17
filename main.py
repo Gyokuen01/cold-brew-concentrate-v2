@@ -15,7 +15,12 @@ ENTRY = (
 
 
 def write_entry():
-    """Write the recipe text to the harness output path."""
+    """Write the recipe text to the harness output path.
+
+    The recipe is exactly 180 characters, the competition cap, and is
+    written without a trailing newline so the gate counts it as-is.
+    """
+    assert len(ENTRY) == 180, len(ENTRY)
     try:
         os.makedirs("/output", exist_ok=True)
         target = "/output/entry.txt"
